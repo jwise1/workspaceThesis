@@ -27,6 +27,7 @@ def loadSecModel():
         "OrthogonalInitializer": keras.initializers.Orthogonal,
         "keras.initializers.OrthogonalInitializer": keras.initializers.Orthogonal,
     },)
+    print(f"loadSecModel is using Keras {keras.__version__} from {keras.__file__}", flush=True)
     return secModel
 
 @st.cache_resource
