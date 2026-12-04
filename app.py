@@ -14,8 +14,6 @@ from nltk.util import ngrams
 import time
 from langchain_community.llms import Ollama
 from langchain_core.prompts import PromptTemplate
-from zipfile import ZipFile
-import json
 
 @st.cache_resource
 def loadSecTokenizer():
