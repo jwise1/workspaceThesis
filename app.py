@@ -26,7 +26,7 @@ def loadSecModel():
     secModel=tensorflow.keras.models.load_model("./secModelv2-1.keras", custom_objects={
         "OrthogonalInitializer": keras.initializers.Orthogonal,
         "keras.initializers.OrthogonalInitializer": keras.initializers.Orthogonal,
-    },compile = False)
+    },)
     return secModel
 
 @st.cache_resource
