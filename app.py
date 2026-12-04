@@ -14,6 +14,7 @@ from nltk.util import ngrams
 import time
 from langchain_community.llms import Ollama
 from langchain_core.prompts import PromptTemplate
+from zipfile import ZipFile
 
 @st.cache_resource
 def loadSecTokenizer():
@@ -24,6 +25,19 @@ def loadSecTokenizer():
 @st.cache_resource
 def loadSecModel():
     print(f"loadSecModel is using Keras {keras.__version__} from {keras.__file__}", flush=True)
+    with ZipFile("./secModelv2-1.keras") as archive:
+        metadata = json.loads(archive.read("metadata.json"))
+        print("Saved with Keras", metadata.get("keras_version"), flush=True)
+    
+        def log_initializer(entry):
+            if (
+                entry.get("class_name") == "OrthogonalInitializer"
+                or entry.get("config") == "OrthogonalInitializer"
+            ):
+                print("Initializer config", entry, flush=True)
+            return entry
+    
+        json.loads(archive.read("config.json"), object_hook=log_initializer)
     secModel=keras.models.load_model("./secModelv2-1.keras", custom_objects={
         "OrthogonalInitializer": keras.initializers.Orthogonal,
         "keras.initializers.OrthogonalInitializer": keras.initializers.Orthogonal,
