@@ -6,6 +6,7 @@ torch
 torchvision
 tensorflow==2.17.1
 keras==3.5.0
+starlette=1.7.0
 langchain_community
 langchain_core
 nltk
