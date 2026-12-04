@@ -23,11 +23,12 @@ def loadSecTokenizer():
 
 @st.cache_resource
 def loadSecModel():
+    print(f"loadSecModel is using Keras {keras.__version__} from {keras.__file__}", flush=True)
     secModel=keras.models.load_model("./secModelv2-1.keras", custom_objects={
         "OrthogonalInitializer": keras.initializers.Orthogonal,
         "keras.initializers.OrthogonalInitializer": keras.initializers.Orthogonal,
     },)
-    print(f"loadSecModel is using Keras {keras.__version__} from {keras.__file__}", flush=True)
+    
     return secModel
 
 @st.cache_resource
